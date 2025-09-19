@@ -10,6 +10,28 @@ class ExpenseController{
         }
     }
 
+
+    async getUserExpenses(req, res){
+        try{
+            const { userId } = req.params;
+            const expenses = await ExpenseService.getUserExpenses(userId);
+            res.status(201).json(expenses)
+        } catch(err) {
+            res.status(400).json({error: err.message})
+        }
+    }
+
+
+    async updateExpense(req, res){
+        try{
+            const expense = await ExpenseService.updateExpense(req.body);
+            return res.status(201).json(expense);
+        } catch (err) {
+            res.status(400).json({error: err.message})
+        }
+    }
+
+
     async deleteExpense(req, res){
         try{
             const { id } = req.params;
